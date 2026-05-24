@@ -1,0 +1,41 @@
+@startuml
+' Menyembunyikan lingkaran default agar lebih rapi
+hide circle
+skinparam linetype ortho
+
+entity "users" as users {
+  * _id : ObjectId <<PK>>
+  --
+  nama : String
+  email : String
+  password : String
+  role : ENUM('siswa', 'guru', 'admin')
+  created_at : Date
+}
+
+entity "moduls" as moduls {
+  * _id : ObjectId <<PK>>
+  --
+  judul : String
+  deskripsi : String
+  file_url : String
+  guru_id : ObjectId <<FK>>
+  isi_ringkasan : String
+  created_at : Date
+  updated_at : Date
+}
+
+entity "progres" as progres {
+  * _id : ObjectId <<PK>>
+  --
+  siswa_id : ObjectId <<FK>>
+  modul_id : ObjectId <<FK>>
+  sudah_dibaca : Boolean
+  tanggal_baca : Date
+}
+
+' Relasi antar entity
+users ||..o{ moduls : "guru upload"
+users ||..o{ progres : "siswa memiliki"
+moduls ||..o{ progres : "dicatat dalam"
+@enduml

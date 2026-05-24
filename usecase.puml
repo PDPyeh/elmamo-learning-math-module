@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Siswa
+actor Guru
+actor Admin
+
+rectangle ÉLMAMO {
+  usecase "Register / Login" as UC1
+  usecase "Unggah Modul" as UC2
+  usecase "Edit / Hapus Modul" as UC3
+  usecase "Pantau Aktivitas Siswa" as UC4
+  usecase "Ringkasan Modul Otomatis" as UC5
+  usecase "Pilih & Baca Modul" as UC6
+  usecase "Baca Ringkasan AI" as UC7
+  usecase "Lihat Progres Belajar" as UC8
+  usecase "Kelola Pengguna" as UC9
+}
+
+rectangle "Gemini API" {
+  usecase "Generate Ringkasan" as GA1
+}
+
+Guru --> UC1
+Guru --> UC2
+Guru --> UC3
+
+Admin --> UC9
+
+Siswa --> UC1
+Siswa --> UC6
+Siswa --> UC7
+Siswa --> UC8
+
+UC2 .> UC5 : <<include>>
+UC7 .> UC5 : <<include>>
+UC5 .> GA1 : <<include>>
+@enduml
